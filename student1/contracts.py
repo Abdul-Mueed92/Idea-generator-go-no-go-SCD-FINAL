@@ -1,5 +1,3 @@
-"""Guide-aligned public evidence and idea card records."""
-
 from dataclasses import dataclass, field
 
 

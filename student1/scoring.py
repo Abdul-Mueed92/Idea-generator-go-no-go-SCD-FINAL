@@ -1,5 +1,3 @@
-"""Three market dimensions backed by classified, retrieved evidence."""
-
 RUBRICS = {
     "demand_pain": (
         "No usable pain signal", "One weak pain signal", "One firsthand pain signal",
@@ -20,11 +18,6 @@ RUBRICS = {
 
 
 def score_market(dimension, evidence, judgment=None):
-    """Consume classified evidence, optionally combining it with M10 judgment.
-
-    Each observation has a retrieved evidence_id, independent source_key, and
-    kind: pain, direct_competitor, market_review, or gap.
-    """
     if dimension not in RUBRICS:
         raise ValueError("Unknown market dimension")
     relevant = {

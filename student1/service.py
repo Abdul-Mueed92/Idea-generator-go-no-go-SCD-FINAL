@@ -1,5 +1,3 @@
-"""Run Student 1's KB, market scorer, or verdict service."""
-
 import argparse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -85,7 +83,7 @@ def serve(mode, db_path, host, port):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description="Run Student 1's KB, market scorer, or verdict service.")
     parser.add_argument("--db", default=os.environ.get("KB_DB", "student1-kb.sqlite"))
     commands = parser.add_subparsers(dest="command", required=True)
     ingest = commands.add_parser("ingest")

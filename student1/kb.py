@@ -1,5 +1,3 @@
-"""Repeatable SQLite ingestion and hybrid retrieval for cleaned snapshots."""
-
 from collections import Counter
 from dataclasses import asdict
 from datetime import datetime, timezone
