@@ -1,0 +1,13 @@
+FROM python:3.12.14-slim AS build
+WORKDIR /app
+COPY --chmod=644 student1/*.py student1/verdict.json ./student1/
+RUN chmod 755 /app/student1
+
+FROM python:3.12.14-slim
+RUN useradd --create-home --uid 10001 app && install -d -o app -g app /data
+WORKDIR /app
+COPY --from=build /app /app
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 KB_DB=/data/student1-kb.sqlite
+USER app
+EXPOSE 8000
+CMD ["python", "-m", "student1.service", "serve", "verdict", "--host", "0.0.0.0"]

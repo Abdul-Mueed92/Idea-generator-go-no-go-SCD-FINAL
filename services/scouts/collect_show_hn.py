@@ -3,6 +3,7 @@
 import argparse
 from datetime import datetime, timezone
 import json
+import os
 import sys
 import time
 from urllib.error import HTTPError, URLError
@@ -14,15 +15,23 @@ RETRYABLE = {429, 500, 502, 503, 504}
 
 
 def fetch(path):
-    request = Request(
-        f"{API}/{path}.json",
-        headers={"User-Agent": "CS4032-Student-ShowHN-Collector/0.1"},
-    )
+    target = f"{API}/{path}.json"
+    headers = {"User-Agent": "CS4032-Student-ShowHN-Collector/0.1"}
+    tool_url = os.environ.get("TOOL_FETCH_URL")
+    if tool_url:
+        request = Request(tool_url, data=json.dumps({"url": target}).encode(),
+                          headers={**headers, "Content-Type": "application/json"},
+                          method="POST")
+    else:
+        request = Request(target, headers=headers)
     for attempt in range(3):
         time.sleep(0.25 if attempt == 0 else 2**attempt)
         try:
             with urlopen(request, timeout=15) as response:
-                return json.load(response)
+                result = json.load(response)
+                if tool_url:
+                    return result["data"]
+                return result
         except HTTPError as error:
             if error.code not in RETRYABLE or attempt == 2:
                 raise
@@ -81,7 +90,7 @@ def main():
     args = parser.parse_args()
     try:
         records = collect(args.limit, args.comments)
-    except (OSError, ValueError) as error:
+    except (OSError, ValueError, KeyError, TypeError) as error:
         print(f"Collection failed: {error}", file=sys.stderr)
         return 1
     if len(records) < args.limit:

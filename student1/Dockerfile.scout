@@ -1,0 +1,10 @@
+FROM python:3.12.14-slim AS build
+COPY --chmod=644 services/scouts/*.py /scouts/
+RUN chmod 755 /scouts
+
+FROM python:3.12.14-slim
+RUN useradd --create-home --uid 10001 app
+COPY --from=build /scouts /scouts
+USER app
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+ENTRYPOINT ["sh", "-c", ": \"${TOOL_FETCH_URL:?Set the shared Tool Layer fetch URL}\"; exec python /scouts/collect_show_hn.py \"$@\"", "scout"]
