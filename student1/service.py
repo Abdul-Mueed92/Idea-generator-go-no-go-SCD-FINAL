@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 
 from student1.kb import KnowledgeBase
-from student1.scoring import score_market
+from student1.scoring import market_rubric, score_market
 from student1.verdict import evaluate, load_config
 
 
@@ -22,6 +22,8 @@ def route(mode, db_path, path, body=None):
         if mode == "verdict":
             load_config()
         return {"status": "ready"}
+    if mode == "scoring" and path == "/rubric":
+        return market_rubric(**body)
     if mode == "scoring" and path == "/score":
         return score_market(**body)
     if mode == "verdict" and path in {"/verdict", "/whatif"}:
