@@ -64,3 +64,19 @@ the team's Tool Layer endpoint. The proposed JSON contract is request
 `{"data": [123, 456]}`. Item responses use the same envelope and carry the decoded
 item object under `data`. The scout image requires the endpoint at startup.
 The local collector can also use that URL when the environment variable is set.
+
+### Verify the pipeline
+
+From the repository root with Docker running:
+
+```powershell
+py -m unittest discover -s tests -v
+py -m tests.smoke_student1
+```
+
+The unit suite checks retrieval against 20 queries over a saved Show HN snapshot.
+The Docker check builds the four images, runs the scout against a local stand-in
+for the Tool Layer, and verifies the path from collection through cleaning,
+ingestion, search, evidence lookup, scoring, and the verdict endpoints. It also
+checks the worked portfolio verdict and the insufficient-evidence gate. It uses
+fixture scores and removes its temporary containers and network on exit.
