@@ -6,7 +6,7 @@ import tempfile
 import unittest
 
 from student1.kb import KnowledgeBase
-from student1.scoring import score_market
+from student1.scoring import market_rubric, score_market
 from student1.verdict import DIMENSIONS, evaluate
 
 
@@ -92,6 +92,11 @@ class RetrievalTests(unittest.TestCase):
                 evidence = kb.search("wrong note on the sheet", niche="music")[0]
                 self.assertEqual(evidence["evidence_id"], "card_hackernews_50699112#comment_50706938")
                 self.assertEqual(evidence["url"], "https://news.ycombinator.com/item?id=50706938")
+                resolved = kb.get_evidence(evidence["evidence_id"])
+                self.assertEqual(resolved["quote"], evidence["quote"])
+                self.assertEqual(resolved["url"], evidence["url"])
+                with self.assertRaises(LookupError):
+                    kb.get_evidence("missing")
                 self.assertEqual(kb.search("piano", since="2099-01-01"), [])
                 self.assertEqual(kb.search("piano", source="github"), [])
                 self.assertEqual(kb.search("piano", niche="unmatched"), [])
@@ -100,6 +105,13 @@ class RetrievalTests(unittest.TestCase):
 
 
 class ScoringTests(unittest.TestCase):
+    def test_versioned_rubric_examples(self):
+        for dimension in ("demand_pain", "competition", "differentiation"):
+            rubric = market_rubric(dimension)
+            self.assertEqual(rubric["rubric_version"], f"{dimension}@v1")
+            self.assertEqual([level["score"] for level in rubric["levels"]], list(range(6)))
+            self.assertTrue(all(level["anchor"] and level["example"] for level in rubric["levels"]))
+
     def test_abstention_and_judgment(self):
         evidence = [{"kind": "pain", "evidence_id": "a", "source_key": "post-1",
                      "source": "hackernews"}]

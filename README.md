@@ -30,7 +30,9 @@ py -m student1.service serve verdict --port 8003
 ```
 
 - KB `POST /search` accepts `query` and optional `limit`, `source`, `niche`, `since` and
-  `until` (ISO dates). It returns evidence items. `GET /status` reports coverage and freshness.
+  `until` (ISO dates). It returns evidence items. `POST /evidence` accepts an
+  `evidence_id` and resolves it to the stored quote and source link.
+  `GET /status` reports coverage and freshness.
 - Market scorer `POST /rubric` accepts `dimension` and returns versioned anchors and
   illustrative examples for all six score levels.
 - Market scorer `POST /score` accepts `dimension`, classified `evidence` and optional

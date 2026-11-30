@@ -16,6 +16,7 @@ class IdeaCard:
     niche_tags: list[str] = field(default_factory=list)
     stage: str = "unknown"
     funding_usd: int | None = None
+    product_url: str | None = None
 
 
 @dataclass

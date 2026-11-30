@@ -12,10 +12,14 @@ from student1.verdict import evaluate, load_config
 def route(mode, db_path, path, body=None):
     if path == "/health":
         return {"status": "ok"}
-    if (mode, path) in {("kb", "/ready"), ("kb", "/search"), ("kb", "/status")}:
+    if (mode, path) in {("kb", "/ready"), ("kb", "/search"), ("kb", "/evidence"), ("kb", "/status")}:
         kb = KnowledgeBase(db_path)
         try:
-            return kb.search(**body) if path == "/search" else kb.status()
+            if path == "/search":
+                return kb.search(**body)
+            if path == "/evidence":
+                return kb.get_evidence(**body)
+            return kb.status()
         finally:
             kb.close()
     if path == "/ready":
