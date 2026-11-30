@@ -1,0 +1,137 @@
+[
+  {
+    "source": "hackernews",
+    "source_id": 50704595,
+    "title": "Show HN: Device, a free open-source DAW for Mac, Windows and Linux",
+    "discussion_url": "https://news.ycombinator.com/item?id=50704595",
+    "product_url": "https://devicedaw.github.io/",
+    "published_at": "2026-11-30T19:18:14+00:00",
+    "fetched_at": "2026-11-30T21:50:31.387788+00:00",
+    "text": "",
+    "comments": [
+      {
+        "id": 50704793,
+        "url": "https://news.ycombinator.com/item?id=50704793",
+        "text": "If you're releasing a vibecoded version of some established tool (like a DAW), don't sell it on features. You need to explain up front what makes it different, and if it's free as in beer what basis there is for believing it will be maintained. There are already a lot of free open source DAW projects, some of them long-running. They don't charge, they don't lock their users in, and they're built by a community so they're not dependent on the commitment of one maintainer. Without any idea of what distinguishes a new entrant to that market, it's not clear why a potential user should invest time trying it out, working around the inevitable teething problems, giving feedback or doing PRs etc. Device looks nice, but why should I use it vs Ardour or any other open-source project? What sets it apart? If you can't answer this, I don't want to install it."
+      },
+      {
+        "id": 50706958,
+        "url": "https://news.ycombinator.com/item?id=50706958",
+        "text": "I love how people are vibe coding DAWs the way people used to create note taking apps or modal text editors. One of these might come in handy for me soon when I get around to creating and editing my Yue2 music."
+      },
+      {
+        "id": 50706902,
+        "url": "https://news.ycombinator.com/item?id=50706902",
+        "text": "In your first commit, there is mention of a \"reference app\" which includes binary analysis as well as screenshot analysis, with all data contained in a folder called \"reference\", which has been excluded from the repo. I'd be curious to know the name of this \"reference app\" to better understand the design motivations of this program."
+      }
+    ]
+  },
+  {
+    "source": "hackernews",
+    "source_id": 50699112,
+    "title": "Show HN: Web app to practice piano from a MIDI file",
+    "discussion_url": "https://news.ycombinator.com/item?id=50699112",
+    "product_url": "https://piano.alexitc.com",
+    "published_at": "2026-11-30T12:49:23+00:00",
+    "fetched_at": "2026-11-30T21:50:34.237644+00:00",
+    "text": "While learning to play piano, I have tried a few apps that allow connecting it to get live feedback. This is fun but most apps have subscriptions involved with a limited song list + inconsistent features. I wanted to build one of these for a long time but never had the time, I tried AI to see how far I can go and I'm very happy with the result. This works by selecting a MIDI file as input, showing falling notes over a piano (like Synthesia but on the web). The most helpful feature is looping over a section which can be controlled by the piano itself (to restart the loop). This has been super helpful that I'm planning to add more shortcuts. The app includes a few experiments like a sight-reading practice mode, and a song library that reads a local folder of MIDI files and cover images. The main limitation is that Web MIDI needs Chrome. The UI also has too many controls. Links: - 90s Demo video: https://youtu.be/PszlmVDgZvo - Source: https://github.com/AlexITC/piano-practice-app Feedback welcome. Edit: - Since I posted I got extra shortcuts not shown in the demo to deal with loops (UI now shows these). - I got great MIDI files for trying from https://www.mutopiaproject.org/ like the demo'ed \"Rondo Alla Turca by Mozart\", also tested \"Moonlight Sonata 1st movement by Beethoven\"",
+    "comments": [
+      {
+        "id": 50706938,
+        "url": "https://news.ycombinator.com/item?id=50706938",
+        "text": "really great, was just looking for something exactly like this to try and learn to read notes while also trying to play something. It would be helpful that when playing a wrong note it also showed on the sheet."
+      },
+      {
+        "id": 50705349,
+        "url": "https://news.ycombinator.com/item?id=50705349",
+        "text": "This looks neat but memorizing a song so you can play it guitar hero style seems like it might not be the best way to practice. It'd probably be more useful to learn to read music if you really want to play piano."
+      },
+      {
+        "id": 50706576,
+        "url": "https://news.ycombinator.com/item?id=50706576",
+        "text": "Is there a way to detect played notes from the microphone, e.g. when using a 'traditional' piano without Midi-output?"
+      }
+    ]
+  },
+  {
+    "source": "hackernews",
+    "source_id": 50701857,
+    "title": "Show HN: ZAR \u2013 A new archive format with history, deduplication, encryption",
+    "discussion_url": "https://news.ycombinator.com/item?id=50701857",
+    "product_url": "https://github.com/brmmm3/zar-rs",
+    "published_at": "2026-11-30T16:23:12+00:00",
+    "fetched_at": "2026-11-30T21:50:37.149294+00:00",
+    "text": "",
+    "comments": [
+      {
+        "id": 50705212,
+        "url": "https://news.ycombinator.com/item?id=50705212",
+        "text": "Try getting it into as many distros as possible, lest it won't have any chance of being adopted."
+      },
+      {
+        "id": 50705735,
+        "url": "https://news.ycombinator.com/item?id=50705735",
+        "text": "Reminds me of restic (local storage mode), but with just one file instead of a whole repo."
+      },
+      {
+        "id": 50705584,
+        "url": "https://news.ycombinator.com/item?id=50705584",
+        "text": "Parallel (and GPU, if available) compression in archivers is a highly desirable feature!"
+      }
+    ]
+  },
+  {
+    "source": "hackernews",
+    "source_id": 50701582,
+    "title": "Show HN: Dictate, an iPhone dictation keyboard that cleans up text on-device",
+    "discussion_url": "https://news.ycombinator.com/item?id=50701582",
+    "product_url": "https://github.com/satviksinha/dictate",
+    "published_at": "2026-11-30T16:04:30+00:00",
+    "fetched_at": "2026-11-30T21:50:38.993380+00:00",
+    "text": "",
+    "comments": [
+      {
+        "id": 50705197,
+        "url": "https://news.ycombinator.com/item?id=50705197",
+        "text": "Superwhisper and spokenly are at it improving their keyboards within their dictation apps. Spokenly uses its own open weight clean up model [0]. [0]: https://spokenly.app/docs/local-model-cleanup"
+      },
+      {
+        "id": 50704230,
+        "url": "https://news.ycombinator.com/item?id=50704230",
+        "text": "I've been trying the Hex keyboard from Anomaly but.. the keyboard part isn't great. It's not exactly the same keyboard as the default iOS one, and the differences are a little hard to live with. Curious to see if this one preserves native keyboard, or at least doesn't ship a worse one."
+      },
+      {
+        "id": 50703942,
+        "url": "https://news.ycombinator.com/item?id=50703942",
+        "text": "I think of abandoning my iPhone everyday just because of iOS's terrible dictation."
+      }
+    ]
+  },
+  {
+    "source": "hackernews",
+    "source_id": 50699367,
+    "title": "Show HN: Symphony \u2013 sandboxed coding agents you manage like tickets",
+    "discussion_url": "https://news.ycombinator.com/item?id=50699367",
+    "product_url": "https://symphony.stavros.io",
+    "published_at": "2026-11-30T13:12:59+00:00",
+    "fetched_at": "2026-11-30T21:50:41.867201+00:00",
+    "text": "",
+    "comments": [
+      {
+        "id": 50701486,
+        "url": "https://news.ycombinator.com/item?id=50701486",
+        "text": "This is a really neat idea and very well executed. Is it possible to delegate to different models as part of the ticket?"
+      },
+      {
+        "id": 50699503,
+        "url": "https://news.ycombinator.com/item?id=50699503",
+        "text": "Hey everyone, I made this because I wanted to have my agents work async and only interrupt me when they need something. This way I can have the AI working on multiple things at the same time without having to worry about overseeing them all the time. The idea (and name) was taken from OpenAI: https://github.com/openai/symphony"
+      },
+      {
+        "id": 50700910,
+        "url": "https://news.ycombinator.com/item?id=50700910",
+        "text": "Lol! I was working on this same exact thing essentially for my work. Colleague and I were scoping it out last night. This is great, thanks, definitely going to look into this"
+      }
+    ]
+  }
+]
