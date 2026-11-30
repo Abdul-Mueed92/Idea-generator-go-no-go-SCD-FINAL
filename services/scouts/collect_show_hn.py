@@ -1,5 +1,3 @@
-"""Collect a small, raw Show HN snapshot for Student 1's source review."""
-
 import argparse
 from datetime import datetime, timezone
 import json
@@ -35,7 +33,6 @@ def fetch(path):
         except HTTPError as error:
             if error.code not in RETRYABLE or attempt == 2:
                 raise
-            # Leave longer cooldowns to the person running the sample.
             if error.headers.get("Retry-After"):
                 raise
         except (URLError, TimeoutError):
@@ -82,7 +79,7 @@ def collect(limit, comment_limit):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description="Collect a small, raw Show HN snapshot for Student 1's source review.")
     parser.add_argument("--limit", type=int, choices=range(1, 21), default=5,
                         metavar="1–20")
     parser.add_argument("--comments", type=int, choices=range(6), default=3,

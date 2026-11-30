@@ -1,5 +1,3 @@
-"""Repeatable SQLite ingestion and hybrid retrieval for cleaned snapshots."""
-
 from collections import Counter
 from dataclasses import asdict
 from datetime import datetime, timezone
@@ -50,6 +48,7 @@ class KnowledgeBase:
                     card_id, title, story["source"], story["discussion_url"],
                     story["published_at"], story["fetched_at"], story["text"], title,
                     niche_tags=story.get("niche_tags", []),
+                    product_url=story.get("product_url"),
                 )
                 current = self.db.execute(
                     "SELECT payload FROM cards WHERE id=?", (card_id,)
@@ -85,6 +84,16 @@ class KnowledgeBase:
             "niche_counts": dict(Counter(tag for card in cards for tag in card["niche_tags"])),
             "latest_fetch": max((card["fetched_at"] for card in cards), default=None),
         }
+
+    def get_evidence(self, evidence_id):
+        row = self.db.execute(
+            "SELECT chunks.id, card, quote, json_extract(payload, '$.source'), chunks.url "
+            "FROM chunks JOIN cards ON card=cards.id WHERE chunks.id=?",
+            (evidence_id,),
+        ).fetchone()
+        if row is None:
+            raise LookupError(evidence_id)
+        return asdict(EvidenceItem(*row, datetime.now(timezone.utc).isoformat()))
 
     def search(self, query, limit=10, source=None, niche=None, since=None, until=None):
         if not isinstance(limit, int) or not 1 <= limit <= 100:

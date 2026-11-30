@@ -1,5 +1,3 @@
-"""Run Student 1's KB, market scorer, or verdict service."""
-
 import argparse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -7,23 +5,29 @@ import os
 from pathlib import Path
 
 from student1.kb import KnowledgeBase
-from student1.scoring import score_market
+from student1.scoring import market_rubric, score_market
 from student1.verdict import evaluate, load_config
 
 
 def route(mode, db_path, path, body=None):
     if path == "/health":
         return {"status": "ok"}
-    if (mode, path) in {("kb", "/ready"), ("kb", "/search"), ("kb", "/status")}:
+    if (mode, path) in {("kb", "/ready"), ("kb", "/search"), ("kb", "/evidence"), ("kb", "/status")}:
         kb = KnowledgeBase(db_path)
         try:
-            return kb.search(**body) if path == "/search" else kb.status()
+            if path == "/search":
+                return kb.search(**body)
+            if path == "/evidence":
+                return kb.get_evidence(**body)
+            return kb.status()
         finally:
             kb.close()
     if path == "/ready":
         if mode == "verdict":
             load_config()
         return {"status": "ready"}
+    if mode == "scoring" and path == "/rubric":
+        return market_rubric(**body)
     if mode == "scoring" and path == "/score":
         return score_market(**body)
     if mode == "verdict" and path in {"/verdict", "/whatif"}:
@@ -85,7 +89,7 @@ def serve(mode, db_path, host, port):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description="Run Student 1's KB, market scorer, or verdict service.")
     parser.add_argument("--db", default=os.environ.get("KB_DB", "student1-kb.sqlite"))
     commands = parser.add_subparsers(dest="command", required=True)
     ingest = commands.add_parser("ingest")

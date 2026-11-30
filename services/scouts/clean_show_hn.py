@@ -1,5 +1,3 @@
-"""Normalize raw Show HN snapshots and combine repeated observations."""
-
 import argparse
 from datetime import datetime, timezone
 from html.parser import HTMLParser
@@ -89,7 +87,7 @@ def normalize_records(snapshots):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description='Normalize raw Show HN snapshots and combine repeated observations.')
     parser.add_argument("snapshots", type=Path, nargs="+", help="Raw JSON snapshots")
     args = parser.parse_args()
     try:

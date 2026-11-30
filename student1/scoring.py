@@ -1,5 +1,3 @@
-"""Three market dimensions backed by classified, retrieved evidence."""
-
 RUBRICS = {
     "demand_pain": (
         "No usable pain signal", "One weak pain signal", "One firsthand pain signal",
@@ -19,14 +17,49 @@ RUBRICS = {
 }
 
 
-def score_market(dimension, evidence, judgment=None):
-    """Consume classified evidence, optionally combining it with M10 judgment.
+RUBRIC_EXAMPLES = {
+    "demand_pain": (
+        "Launch announcement with no report of a user problem.",
+        "One secondhand report says exporting can be inconvenient.",
+        "One teacher reports spending an hour each week reformatting exports.",
+        "Three independent teachers on one platform report the same weekly job.",
+        "Independent school staff discuss the same recurring job on two platforms.",
+        "Reports recur across platforms and monthly counts show sustained growth.",
+    ),
+    "competition": (
+        "Several mature products already serve the same users and workflow.",
+        "Multiple established alternatives cover the core workflow.",
+        "Two independently verified products solve the same core problem.",
+        "One direct alternative covers the primary use case.",
+        "A scoped market review turns up only a weak partial alternative.",
+        "Independent market reviews support that the defined segment is underserved.",
+    ),
+    "differentiation": (
+        "A direct competitor already provides the same core features.",
+        "The proposed change is mostly branding or visual styling.",
+        "A different workflow is proposed with limited evidence of an unmet need.",
+        "A cited user request identifies a clear gap in existing tools.",
+        "Independent evidence supports several missing features in the target segment.",
+        "Independent reports and competitor comparisons support the same underserved segment.",
+    ),
+}
 
-    Each observation has a retrieved evidence_id, independent source_key, and
-    kind: pain, direct_competitor, market_review, or gap.
-    """
+
+def market_rubric(dimension):
     if dimension not in RUBRICS:
         raise ValueError("Unknown market dimension")
+    return {
+        "dimension": dimension,
+        "rubric_version": f"{dimension}@v1",
+        "levels": [
+            {"score": score, "anchor": anchor, "example": example}
+            for score, (anchor, example) in enumerate(zip(RUBRICS[dimension], RUBRIC_EXAMPLES[dimension]))
+        ],
+    }
+
+
+def score_market(dimension, evidence, judgment=None):
+    rubric_version = market_rubric(dimension)["rubric_version"]
     relevant = {
         "demand_pain": {"pain"},
         "competition": {"direct_competitor", "market_review"},
@@ -36,7 +69,7 @@ def score_market(dimension, evidence, judgment=None):
     if not observations:
         return {"dimension": dimension, "status": "abstain", "score": None,
                 "confidence": 0, "evidence_ids": [], "reason": "No relevant evidence",
-                "rubric_version": f"{dimension}@v1", "model": None}
+                "rubric_version": rubric_version, "model": None}
 
     ids = sorted({item["evidence_id"] for item in observations})
     sources = {item["source_key"] for item in observations}
@@ -59,7 +92,7 @@ def score_market(dimension, evidence, judgment=None):
     if judgment is not None:
         if (not set(judgment["evidence_ids"]) or not set(judgment["evidence_ids"]) <= set(ids)
             or not 0 <= judgment["score"] <= 5 or not 0 <= judgment["confidence"] <= 1
-            or judgment["rubric_version"] != f"{dimension}@v1"):
+            or judgment["rubric_version"] != rubric_version):
             raise ValueError("Invalid scoring model judgment")
         score = (score + judgment["score"]) / 2
         confidence = min(confidence, judgment["confidence"])
@@ -68,4 +101,4 @@ def score_market(dimension, evidence, judgment=None):
     return {"dimension": dimension, "status": "scored", "score": score,
             "confidence": confidence, "evidence_ids": ids, "reason": reason,
             "features": {**counts, "independent_sources": len(sources), "platforms": len(platforms)},
-            "rubric_version": f"{dimension}@v1", "model": model}
+            "rubric_version": rubric_version, "model": model}

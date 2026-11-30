@@ -1,5 +1,3 @@
-"""Guide-aligned public evidence and idea card records."""
-
 from dataclasses import dataclass, field
 
 
@@ -18,6 +16,7 @@ class IdeaCard:
     niche_tags: list[str] = field(default_factory=list)
     stage: str = "unknown"
     funding_usd: int | None = None
+    product_url: str | None = None
 
 
 @dataclass

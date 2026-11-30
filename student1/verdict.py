@@ -1,5 +1,3 @@
-"""Deterministic gates, confidence, threshold and counterfactual evaluation."""
-
 from dataclasses import dataclass
 import json
 import math
@@ -80,7 +78,6 @@ def evaluate(payload, config=None, include_whatif=True):
         scores.append(value)
         confidences.append(confidence)
 
-    # Count independent source identities separately from platform coverage.
     evidence = payload["independent_evidence"]
     sources = {entry["source_key"] for entry in evidence}
     platforms = {entry["source"] for entry in evidence}
